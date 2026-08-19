@@ -6,31 +6,46 @@
     <meta charset="UTF-8">
 
     <!-- מתאים את האתר למסכי טלפון, טאבלט ומחשב -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <!-- מגדיר את צבע שורת הדפדפן במכשירים תומכים -->
     <meta name="theme-color" content="#0f172a">
+
+    <!-- מונע גלילה אופקית -->
+    <meta name="format-detection" content="telephone=no">
 
     <!-- הכותרת שתופיע בלשונית הדפדפן -->
     <title>שאלון AQ</title>
 
     <style>
+
         /* מגדיר את מודל הגודל של כל האלמנטים */
         * {
             box-sizing: border-box;
         }
 
+        /* מונע גלילה אופקית בכל הדף */
+        html {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         /* עיצוב הדף הראשי */
         body {
             margin: 0;
+            width: 100%;
+            max-width: 100%;
             min-height: 100vh;
+            min-height: 100dvh;
             font-family: Arial, "Noto Sans Hebrew", sans-serif;
             background:
                 radial-gradient(circle at top right, #312e81 0%, transparent 35%),
                 radial-gradient(circle at bottom left, #1e3a8a 0%, transparent 35%),
                 #0f172a;
             color: #ffffff;
-            padding: 20px;
+            padding: 12px;
+            overflow-x: hidden;
         }
 
         /* המעטפת המרכזית של השאלון */
@@ -41,28 +56,30 @@
             background: rgba(15, 23, 42, 0.96);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 22px;
-            padding: 28px;
+            padding: 22px;
             box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
         }
 
         /* הכותרת הראשית */
         h1 {
-            margin: 0 0 10px;
+            margin: 0 0 8px;
             text-align: center;
-            font-size: 32px;
+            font-size: clamp(25px, 6vw, 32px);
         }
 
         /* טקסט ההסבר */
         .description {
             text-align: center;
             color: #cbd5e1;
-            line-height: 1.7;
-            margin-bottom: 28px;
+            line-height: 1.55;
+            margin-bottom: 18px;
+            font-size: 15px;
         }
 
         /* אזור פס ההתקדמות */
         .progress-area {
-            margin-bottom: 24px;
+            margin-bottom: 16px;
         }
 
         /* שורת מידע של ההתקדמות */
@@ -71,13 +88,14 @@
             justify-content: space-between;
             align-items: center;
             color: #cbd5e1;
-            font-size: 14px;
-            margin-bottom: 8px;
+            font-size: 13px;
+            margin-bottom: 6px;
         }
 
         /* הרקע של פס ההתקדמות */
         .progress-bar {
-            height: 10px;
+            width: 100%;
+            height: 8px;
             background: #334155;
             border-radius: 20px;
             overflow: hidden;
@@ -89,55 +107,64 @@
             width: 0;
             background: linear-gradient(90deg, #60a5fa, #a78bfa);
             border-radius: 20px;
-            transition: width 0.3s ease;
+            transition: width 0.25s ease;
         }
 
         /* כרטיס השאלה */
         .question-card {
+            width: 100%;
             background: linear-gradient(145deg, #1e293b, #172033);
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 18px;
-            padding: 25px;
-            margin-bottom: 18px;
+            padding: 20px;
+            margin-bottom: 14px;
+            overflow: hidden;
         }
 
         /* מספר השאלה */
         .question-number {
             color: #93c5fd;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         /* טקסט השאלה */
         .question-text {
-            font-size: 22px;
-            line-height: 1.7;
+            width: 100%;
+            font-size: clamp(18px, 4.5vw, 22px);
+            line-height: 1.55;
             font-weight: bold;
+            overflow-wrap: anywhere;
+            word-break: normal;
         }
 
         /* אזור התשובות */
         .answers {
             display: grid;
-            gap: 11px;
-            margin-top: 25px;
+            gap: 8px;
+            margin-top: 18px;
+            width: 100%;
         }
 
         /* כפתור תשובה */
         .answer-button {
             width: 100%;
+            min-width: 0;
             border: 2px solid #475569;
             background: #0f172a;
             color: #ffffff;
-            border-radius: 13px;
-            padding: 15px;
-            font-size: 17px;
+            border-radius: 12px;
+            padding: 12px 13px;
+            font-size: 16px;
+            line-height: 1.3;
             text-align: right;
             cursor: pointer;
             transition:
-                background 0.2s ease,
-                border-color 0.2s ease,
-                transform 0.2s ease;
+                background 0.15s ease,
+                border-color 0.15s ease,
+                transform 0.15s ease;
+            overflow-wrap: anywhere;
         }
 
         /* אפקט מעבר עכבר */
@@ -156,24 +183,26 @@
         /* אזור כפתורי הניווט */
         .navigation {
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            width: 100%;
         }
 
         /* עיצוב בסיסי לכפתורי פעולה */
         .action-button {
             flex: 1;
+            min-width: 0;
             border: 0;
-            border-radius: 13px;
-            padding: 15px;
-            font-size: 16px;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
             color: #ffffff;
             background: #2563eb;
             transition:
-                background 0.2s ease,
-                transform 0.2s ease,
-                opacity 0.2s ease;
+                background 0.15s ease,
+                transform 0.15s ease,
+                opacity 0.15s ease;
         }
 
         /* אפקט מעבר על כפתור */
@@ -201,38 +230,43 @@
 
         /* הודעת סטטוס */
         .status {
-            min-height: 24px;
+            min-height: 22px;
             text-align: center;
             color: #86efac;
-            margin-top: 15px;
-            line-height: 1.5;
+            margin-top: 10px;
+            line-height: 1.4;
+            font-size: 14px;
         }
 
         /* מסך התוצאה מוסתר בהתחלה */
         .result {
             display: none;
+            width: 100%;
         }
 
         /* כותרת מסך הסיום */
         .result h2 {
             text-align: center;
-            margin-top: 0;
-            font-size: 30px;
+            margin: 0 0 10px;
+            font-size: clamp(25px, 6vw, 30px);
         }
 
         /* טקסט הסבר במסך הסיום */
         .result-description {
             text-align: center;
             color: #cbd5e1;
-            line-height: 1.7;
+            line-height: 1.6;
+            margin-top: 0;
         }
 
         /* אזור סיכום התשובות */
         .summary {
-            max-height: 500px;
+            width: 100%;
+            max-height: 55vh;
             overflow-y: auto;
-            margin: 22px 0;
-            padding: 8px 16px;
+            overflow-x: hidden;
+            margin: 18px 0;
+            padding: 6px 14px;
             background: #0f172a;
             border-radius: 15px;
             border: 1px solid #334155;
@@ -240,9 +274,10 @@
 
         /* שורת סיכום */
         .summary-item {
-            padding: 15px 0;
+            padding: 12px 0;
             border-bottom: 1px solid #334155;
-            line-height: 1.7;
+            line-height: 1.55;
+            overflow-wrap: anywhere;
         }
 
         /* הסרת הגבול מהשורה האחרונה */
@@ -260,20 +295,22 @@
         .summary-answer {
             color: #86efac;
             font-weight: bold;
+            margin-top: 4px;
         }
 
         /* אזור כפתורי מסך הסיום */
         .result-buttons {
             display: grid;
-            gap: 10px;
+            gap: 8px;
+            width: 100%;
         }
 
         /* מציין שהתשובות נשמרות */
         .saved-indicator {
             text-align: center;
             color: #94a3b8;
-            font-size: 13px;
-            margin-top: 12px;
+            font-size: 12px;
+            margin-top: 8px;
         }
 
         /* שכבת חלון ההעתקה הידני */
@@ -284,7 +321,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 15px;
+            padding: 12px;
             background: rgba(0, 0, 0, 0.85);
         }
 
@@ -295,8 +332,9 @@
             max-height: 95vh;
             background: #1e293b;
             border-radius: 18px;
-            padding: 20px;
+            padding: 16px;
             box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
         }
 
         /* כותרת תיבת ההעתקה */
@@ -307,24 +345,25 @@
         /* תיבת הטקסט */
         .manual-copy-text {
             width: 100%;
-            height: 55vh;
+            height: 50vh;
+            max-height: 500px;
             resize: none;
             border: 1px solid #475569;
             border-radius: 10px;
-            padding: 12px;
+            padding: 10px;
             background: #0f172a;
             color: #ffffff;
             font-family: Arial, sans-serif;
-            font-size: 15px;
-            line-height: 1.6;
+            font-size: 14px;
+            line-height: 1.5;
             direction: rtl;
         }
 
         /* אזור כפתורי חלון ההעתקה */
         .manual-copy-buttons {
             display: flex;
-            gap: 10px;
-            margin-top: 10px;
+            gap: 8px;
+            margin-top: 8px;
         }
 
         /* התאמה למסכים קטנים */
@@ -332,33 +371,54 @@
 
             /* מקטין את הרווח מסביב לדף */
             body {
-                padding: 8px;
+                padding: 6px;
             }
 
             /* מקטין את המעטפת */
             .container {
-                padding: 18px;
-                border-radius: 17px;
+                padding: 14px;
+                border-radius: 16px;
             }
 
-            /* מקטין את הכותרת */
-            h1 {
-                font-size: 27px;
+            /* מקטין את ההסבר */
+            .description {
+                font-size: 13px;
+                margin-bottom: 14px;
             }
 
-            /* מקטין את טקסט השאלה */
-            .question-text {
-                font-size: 19px;
+            /* מקטין את כרטיס השאלה */
+            .question-card {
+                padding: 15px;
+                border-radius: 15px;
+            }
+
+            /* מקטין את אזור התשובות */
+            .answers {
+                margin-top: 14px;
+                gap: 7px;
+            }
+
+            /* מקטין את כפתורי התשובה */
+            .answer-button {
+                padding: 11px 10px;
+                font-size: 15px;
             }
 
             /* מסדר את כפתורי הניווט */
             .navigation {
-                flex-direction: column-reverse;
+                flex-direction: row;
             }
 
-            /* מגדיל את אזור הלחיצה של התשובות */
-            .answer-button {
-                padding: 16px 14px;
+            /* מקטין את כפתורי הניווט */
+            .navigation .action-button {
+                padding: 11px 8px;
+                font-size: 14px;
+            }
+
+            /* מקטין את אזור הסיכום */
+            .summary {
+                max-height: 48vh;
+                padding: 5px 10px;
             }
 
             /* מסדר את כפתורי חלון ההעתקה */
@@ -366,6 +426,48 @@
                 flex-direction: column;
             }
         }
+
+        /* התאמה למסכים נמוכים במיוחד */
+        @media (max-height: 650px) {
+
+            /* מקטין את הרווחים במסכים נמוכים */
+            body {
+                padding: 5px;
+            }
+
+            /* מקטין את המעטפת */
+            .container {
+                padding: 12px;
+            }
+
+            /* מקטין את ההסבר */
+            .description {
+                display: none;
+            }
+
+            /* מקטין את כרטיס השאלה */
+            .question-card {
+                padding: 12px;
+            }
+
+            /* מקטין את המרווחים */
+            .answers {
+                margin-top: 10px;
+                gap: 5px;
+            }
+
+            /* מקטין את כפתורי התשובות */
+            .answer-button {
+                padding: 8px 10px;
+            }
+
+            /* מקטין את הכותרת */
+            h1 {
+                font-size: 23px;
+                margin-bottom: 5px;
+            }
+        }
+
     </style>
 </head>
 
@@ -411,10 +513,7 @@
                 <div class="progress-bar">
 
                     <!-- מילוי פס ההתקדמות -->
-                    <div
-                        id="progressFill"
-                        class="progress-fill">
-                    </div>
+                    <div id="progressFill" class="progress-fill"></div>
 
                 </div>
 
@@ -424,22 +523,13 @@
             <div class="question-card">
 
                 <!-- מספר השאלה -->
-                <div
-                    id="questionNumber"
-                    class="question-number">
-                </div>
+                <div id="questionNumber" class="question-number"></div>
 
                 <!-- תוכן השאלה -->
-                <div
-                    id="questionText"
-                    class="question-text">
-                </div>
+                <div id="questionText" class="question-text"></div>
 
                 <!-- אפשרויות התשובה -->
-                <div
-                    id="answers"
-                    class="answers">
-                </div>
+                <div id="answers" class="answers"></div>
 
             </div>
 
@@ -450,8 +540,7 @@
                 <button
                     id="previousButton"
                     class="action-button secondary"
-                    type="button"
-                    onclick="previousQuestion()">
+                    type="button">
                     ← הקודם
                 </button>
 
@@ -459,18 +548,14 @@
                 <button
                     id="nextButton"
                     class="action-button"
-                    type="button"
-                    onclick="nextQuestion()">
+                    type="button">
                     הבא →
                 </button>
 
             </div>
 
             <!-- הודעת סטטוס -->
-            <div
-                id="status"
-                class="status">
-            </div>
+            <div id="status" class="status"></div>
 
             <!-- הודעה על שמירה -->
             <div class="saved-indicator">
@@ -480,9 +565,7 @@
         </section>
 
         <!-- מסך הסיום -->
-        <section
-            id="result"
-            class="result">
+        <section id="result" class="result">
 
             <!-- כותרת סיום -->
             <h2>השאלון הושלם ✓</h2>
@@ -495,10 +578,7 @@
             </p>
 
             <!-- סיכום התשובות -->
-            <div
-                id="summary"
-                class="summary">
-            </div>
+            <div id="summary" class="summary"></div>
 
             <!-- כפתורי שיתוף -->
             <div class="result-buttons">
@@ -538,10 +618,7 @@
             </div>
 
             <!-- הודעת סטטוס -->
-            <div
-                id="resultStatus"
-                class="status">
-            </div>
+            <div id="resultStatus" class="status"></div>
 
         </section>
 
@@ -550,108 +627,59 @@
     <script>
 
         /*
-         * 50 השאלות מתוך הקובץ שסיפקת.
+         * 50 השאלות של שאלון AQ.
          */
         const questions = [
 
             "אני מעדיפ/ה לעשות דברים עם אחרים יותר מאשר לבד.",
-
             "אני מעדיפ/ה לעשות אותם דברים שוב ושוב.",
-
             "אם אני מנסה לדמיין משהו קל לי ליצור תמונה במוחי.",
-
             "לעתים קרובות אני נכנס/ת כולי לתוך דבר אחד עד כדי כך שאיני רואה דברים אחרים.",
-
             "הרבה פעמים אני שומע/ת צלילים שקטים שאחרים לא שומעים.",
-
             "אני בד״כ שם/ה לב ללוחיות רישוי של מכוניות או פרטי מידע דומים.",
-
             "אנשים אחרים אומרים לי לעתים קרובות שדבר מה שאמרתי אינו מנומס, למרות שאני חושב/ת שהוא כן מנומס.",
-
             "כאשר אני קורא/ת ספר אני יכול/ה בקלות לדמיין כיצד הדמויות עשויות להיראות.",
-
             "אני מוקסמ/ת מתאריכים.",
-
             "בקבוצה חברתית אני יכול/ה בקלות לעקוב אחר שיחות של אנשים שונים.",
-
             "אני מוצא/ת מצבים חברתיים כקלים.",
-
             "אני נוטה להבחין בפרטים שאחרים לא.",
-
             "אני מעדיפ/ה ללכת לספריה מאשר למסיבה.",
-
             "קל לי להמציא סיפורים.",
-
             "אני מוצא/ת את עצמי נמשכ/ת לאנשים יותר מאשר לחפצים.",
-
             "יש לי תחומי עניין חזקים שאני מצטער/ת אם אני לא יכול/ה לעסוק בהם.",
-
             "אני נהנה/ית משיח סתמי חברתי.",
-
             "כאשר אני מדבר/ת לא תמיד קל להבין את חידודי הלשון שלי.",
-
             "אני מוקסמ/ת ממספרים.",
-
             "כשאני קורא/ת סיפור אני מתקשה לפענח את מניעי הדמויות.",
-
             "אני לא נהנה/ית במיוחד לקרוא פרוזה.",
-
             "אני מתקשה לרכוש חברים חדשים.",
-
             "אני כל הזמן מבחינ/ה בדפוסים בדברים.",
-
             "אני מעדיפ/ה ללכת לתיאטרון מאשר למוזיאון.",
-
             "לא מפריע לי אם שגרת יומי מופרת.",
-
             "לעתים קרובות אני מוצא/ת שאיני יודע/ת כיצד להמשיך בשיחה.",
-
             "קל לי לקרוא בין השורות כשמישהו מדבר אליי.",
-
             "בד״כ אני מתרכז/ת יותר בתמונה הכוללת מאשר בפרטים הקטנים.",
-
             "אני לא כל כך טוב/ה בלזכור מספרי טלפון.",
-
             "בדרך כלל אני לא מזהה שינויים קלים במצבים או בהופעה של אנשים.",
-
             "אני יודע/ת לזהות כשמישהו שמקשיב לי משתעמם.",
-
             "קל לי לעשות יותר מדבר אחד בו זמנית.",
-
             "כשאני מדבר/ת בטלפון אני לא בטוח/ה מתי תורי לדבר.",
-
             "אני נהנה/ית לעשות דברים באופן ספונטני.",
-
             "לעתים קרובות אני האחרונ/ה להבין את הנקודה בבדיחה.",
-
             "קל לי להבין מה מישהו חושב/ת או מרגיש/ה מהתבוננות בפניו בלבד.",
-
             "במקרה של הפרעה אני יכול/ה לחזור למה שעשיתי בקלות.",
-
             "אני טוב/ה בשיחה סתמית חברותית.",
-
             "אנשים אומרים לי תכופות שאני ממשיך/ה וממשיך/ה באותו נושא.",
-
             "בהיותי צעיר/ה אהבתי לשחק במשחקים שיש בהם העמדת פנים עם ילדים אחרים.",
-
             "אני אוהב/ת לאסוף מידע על קטגוריות של דברים כגון סוגי מכוניות, ציפורים, רכבות וצמחים.",
-
             "אני מתקשה לדמיין את עצמי בתור מישהו אחר.",
-
             "אני אוהב/ת לתכנן פעילויות בהן אני משתתף/ת.",
-
             "אני נהנה/ית באירועים חברתיים.",
-
             "אני מתקשה לפענח כוונות של אנשים.",
-
             "מצבים חדשים גורמים לי לחרדה.",
-
             "אני נהנה/ית לפגוש אנשים חדשים.",
-
             "אני דיפלומט/ית טוב/ה.",
-
             "אני לא טוב/ה בלזכור תאריכי ימי הולדת של אנשים.",
-
             "קל לי לשחק עם ילדים משחקים המערבים העמדת פנים."
 
         ];
@@ -663,72 +691,175 @@
         const answers = [
 
             "מסכים/ה בהחלט",
-
             "מסכים/ה במקצת",
-
             "לא מסכים/ה במקצת",
-
             "לא מסכים/ה כלל"
 
         ];
 
 
         /*
-         * המפתח שבו נשמרות התשובות בדפדפן.
+         * המפתח שבו נשמרות התשובות.
          */
-        const STORAGE_KEY =
-            "aq_questionnaire_answers_v1";
+        const STORAGE_KEY = "aq_questionnaire_answers_v2";
 
 
         /*
-         * השאלה שמוצגת כרגע.
+         * המפתח שבו נשמרת השאלה הנוכחית.
+         */
+        const POSITION_KEY = "aq_questionnaire_position_v2";
+
+
+        /*
+         * מספר השאלה הנוכחית.
          */
         let currentQuestion = 0;
 
 
         /*
-         * טוען תשובות קודמות מה-localStorage.
+         * משתנה שמונע כמה מעברים במקביל.
+         */
+        let isTransitioning = false;
+
+
+        /*
+         * מזהה הטיימר של המעבר האוטומטי.
+         */
+        let autoNextTimer = null;
+
+
+        /*
+         * טוען את התשובות שנשמרו.
          */
         let userAnswers = loadAnswers();
 
 
         /*
-         * קורא את התשובות שנשמרו בדפדפן.
+         * קורא את התשובות מה-localStorage.
          */
         function loadAnswers() {
 
-            // קורא את המידע שנשמר.
-            const saved =
-                localStorage.getItem(STORAGE_KEY);
+            // קורא את המידע השמור.
+            const saved = localStorage.getItem(STORAGE_KEY);
 
             // אם אין מידע, מחזיר מערך ריק.
             if (!saved) {
                 return [];
             }
 
-            // מנסה לפרש את המידע כ-JSON.
+            // מנסה לקרוא את ה-JSON.
             try {
 
-                // מחזיר את מערך התשובות.
-                return JSON.parse(saved);
+                // מפרש את המידע.
+                const parsed = JSON.parse(saved);
+
+                // בודק שהמידע הוא מערך.
+                if (Array.isArray(parsed)) {
+
+                    // מחזיר את המערך.
+                    return parsed;
+                }
+
+                // אם זה לא מערך, מחזיר מערך ריק.
+                return [];
 
             } catch (error) {
 
-                // במקרה של מידע פגום מתחיל מחדש.
+                // במקרה של JSON פגום מתחיל מחדש.
                 return [];
             }
         }
 
 
         /*
-         * שומר את התשובות ב-localStorage.
+         * שומר את התשובות.
          */
         function saveAnswers() {
 
-            // הופך את המערך לטקסט ושומר אותו.
+            // שומר את מערך התשובות כ-JSON.
             localStorage.setItem(
                 STORAGE_KEY,
                 JSON.stringify(userAnswers)
+            );
+        }
+
+
+        /*
+         * שומר את מיקום השאלה הנוכחית.
+         */
+        function savePosition() {
+
+            // שומר את מספר השאלה הנוכחית.
+            localStorage.setItem(
+                POSITION_KEY,
+                String(currentQuestion)
+            );
+        }
+
+
+        /*
+         * טוען את מיקום השאלה האחרון.
+         */
+        function loadPosition() {
+
+            // קורא את המיקום השמור.
+            const saved = localStorage.getItem(POSITION_KEY);
+
+            // אם אין מיקום שמור, מתחיל מהתחלה.
+            if (saved === null) {
+                return 0;
+            }
+
+            // הופך את הטקסט למספר.
+            const position = Number(saved);
+
+            // בודק שהמספר תקין.
+            if (
+                Number.isInteger(position) &&
+                position >= 0 &&
+                position < questions.length
+            ) {
+
+                // מחזיר את המיקום.
+                return position;
+            }
+
+            // במקרה של מיקום לא תקין מתחיל מהתחלה.
+            return 0;
+        }
+
+
+        /*
+         * בודק האם כל 50 השאלות נענו.
+         */
+        function isQuizComplete() {
+
+            // מחייב בדיוק 50 תשובות.
+            if (userAnswers.length !== questions.length) {
+                return false;
+            }
+
+            // בודק שכל תשובה היא מספר בין 1 ל-4.
+            return questions.every(
+                (_, index) =>
+                    Number.isInteger(userAnswers[index]) &&
+                    userAnswers[index] >= 1 &&
+                    userAnswers[index] <= answers.length
+            );
+        }
+
+
+        /*
+         * מוצא את השאלה הראשונה שעדיין לא נענתה.
+         */
+        function findFirstUnanswered() {
+
+            // מחפש את האינדקס הראשון ללא תשובה.
+            return questions.findIndex(
+                (_, index) =>
+                    !Number.isInteger(userAnswers[index]) ||
+                    userAnswers[index] < 1 ||
+                    userAnswers[index] > answers.length
             );
         }
 
@@ -738,17 +869,29 @@
          */
         function renderQuestion() {
 
-            // מקבל את השאלה הנוכחית.
-            const question =
-                questions[currentQuestion];
+            // מוודא שהאינדקס תקין.
+            if (
+                currentQuestion < 0 ||
+                currentQuestion >= questions.length
+            ) {
+
+                // מחזיר את האינדקס לתחום התקין.
+                currentQuestion = 0;
+            }
+
+            // שומר את המיקום.
+            savePosition();
+
+            // מקבל את השאלה.
+            const question = questions[currentQuestion];
 
             // מציג את מספר השאלה.
             document.getElementById(
                 "questionNumber"
             ).textContent =
-                `שאלה ${currentQuestion + 1}`;
+                `שאלה ${currentQuestion + 1} מתוך ${questions.length}`;
 
-            // מציג את תוכן השאלה.
+            // מציג את השאלה.
             document.getElementById(
                 "questionText"
             ).textContent =
@@ -761,13 +904,13 @@
                     questions.length) * 100
                 );
 
-            // מציג את מספר השאלה מתוך 50.
+            // מציג את אחוז ההתקדמות.
             document.getElementById(
                 "progressText"
             ).textContent =
                 `שאלה ${currentQuestion + 1} מתוך ${questions.length}`;
 
-            // מציג את אחוז ההתקדמות.
+            // מציג את האחוז.
             document.getElementById(
                 "progressPercent"
             ).textContent =
@@ -783,48 +926,50 @@
             const answersContainer =
                 document.getElementById("answers");
 
-            // מוחק את הכפתורים הקודמים.
+            // מוחק את התשובות הקודמות.
             answersContainer.innerHTML = "";
 
-            // יוצר את ארבע אפשרויות התשובה.
-            answers.forEach((answer, index) => {
+            // יוצר את ארבע התשובות.
+            answers.forEach(
+                (answer, index) => {
 
-                // יוצר כפתור.
-                const button =
-                    document.createElement("button");
+                    // יוצר כפתור חדש.
+                    const button =
+                        document.createElement("button");
 
-                // נותן לכפתור את העיצוב.
-                button.className =
-                    "answer-button";
+                    // מוסיף עיצוב.
+                    button.className =
+                        "answer-button";
 
-                // מגדיר אותו ככפתור רגיל.
-                button.type = "button";
+                    // מגדיר סוג כפתור.
+                    button.type = "button";
 
-                // מציג מספר ותיאור.
-                button.textContent =
-                    `${index + 1}. ${answer}`;
+                    // מציג את מספר התשובה.
+                    button.textContent =
+                        `${index + 1}. ${answer}`;
 
-                // בודק האם זו התשובה שכבר נבחרה.
-                if (
-                    userAnswers[currentQuestion] ===
-                    index + 1
-                ) {
+                    // בודק האם זו התשובה שנבחרה.
+                    if (
+                        userAnswers[currentQuestion] ===
+                        index + 1
+                    ) {
 
-                    // מסמן את התשובה.
-                    button.classList.add("selected");
+                        // מסמן את התשובה.
+                        button.classList.add("selected");
+                    }
+
+                    // מחבר את אירוע הבחירה.
+                    button.addEventListener(
+                        "click",
+                        () => selectAnswer(index + 1)
+                    );
+
+                    // מוסיף את הכפתור למסך.
+                    answersContainer.appendChild(button);
                 }
+            );
 
-                // מחבר את פעולת הבחירה לכפתור.
-                button.addEventListener(
-                    "click",
-                    () => selectAnswer(index + 1)
-                );
-
-                // מוסיף את הכפתור למסך.
-                answersContainer.appendChild(button);
-            });
-
-            // משבית את "הקודם" בשאלה הראשונה.
+            // משבית את הקודם בשאלה הראשונה.
             document.getElementById(
                 "previousButton"
             ).disabled =
@@ -841,45 +986,71 @@
 
 
         /*
-         * מטפל בבחירת תשובה.
-         *
-         * לאחר בחירת תשובה:
-         * 1. התשובה נשמרת.
-         * 2. הבחירה מוצגת.
-         * 3. לאחר 250 מילישניות עוברים אוטומטית לשאלה הבאה.
+         * בוחר תשובה ועובר אוטומטית לשאלה הבאה.
          */
         function selectAnswer(value) {
 
-            // שומר את התשובה עבור השאלה הנוכחית.
+            // מונע לחיצות כפולות בזמן המעבר.
+            if (isTransitioning) {
+                return;
+            }
+
+            // שומר את התשובה.
             userAnswers[currentQuestion] = value;
 
-            // שומר מיד את התשובה ב-localStorage.
+            // שומר את התשובות.
             saveAnswers();
 
-            // מציג את הבחירה שנבחרה.
+            // שומר את המיקום.
+            savePosition();
+
+            // מציג את התשובה שנבחרה.
             renderQuestion();
 
-            // מציג הודעת שמירה קצרה.
+            // מציג הודעת שמירה.
             document.getElementById(
                 "status"
             ).textContent =
                 "✓ התשובה נשמרה";
 
-            /*
-             * ממתין 250 מילישניות.
-             * ההשהיה מאפשרת לראות לרגע את התשובה
-             * שנבחרה לפני המעבר לשאלה הבאה.
-             */
-            setTimeout(() => {
+            // מבטל טיימר קודם אם קיים.
+            if (autoNextTimer !== null) {
 
-                // בודק האם קיימת שאלה נוספת.
-                if (
-                    currentQuestion <
-                    questions.length - 1
-                ) {
+                // מבטל את הטיימר הקודם.
+                clearTimeout(autoNextTimer);
+            }
 
-                    // עובר לשאלה הבאה.
+            // נועל מעבר נוסף.
+            isTransitioning = true;
+
+            // יוצר טיימר יחיד למעבר.
+            autoNextTimer = setTimeout(
+                () => {
+
+                    // מאפס את מזהה הטיימר.
+                    autoNextTimer = null;
+
+                    // משחרר את נעילת המעבר.
+                    isTransitioning = false;
+
+                    // בודק האם זו השאלה האחרונה.
+                    if (
+                        currentQuestion ===
+                        questions.length - 1
+                    ) {
+
+                        // מציג את מסך הסיום.
+                        showResult();
+
+                        // מסיים את הפעולה.
+                        return;
+                    }
+
+                    // עובר שאלה אחת קדימה.
                     currentQuestion++;
+
+                    // שומר את המיקום.
+                    savePosition();
 
                     // מציג את השאלה הבאה.
                     renderQuestion();
@@ -887,22 +1058,18 @@
                     // מנקה את הודעת השמירה.
                     document.getElementById(
                         "status"
-                    ).textContent = "";
+                    ).textContent =
+                        "";
 
-                    // מחזיר את המסך לראש הדף.
+                    // מחזיר את התצוגה לראש הכרטיס.
                     window.scrollTo({
                         top: 0,
                         behavior: "smooth"
                     });
 
-                } else {
-
-                    // אם זו שאלה 50, מציג את הסיכום.
-                    showResult();
-
-                }
-
-            }, 250);
+                },
+                250
+            );
         }
 
 
@@ -911,8 +1078,17 @@
          */
         function nextQuestion() {
 
-            // בודק אם נבחרה תשובה.
-            if (!userAnswers[currentQuestion]) {
+            // אם יש מעבר אוטומטי בתהליך, מתעלם מהלחיצה.
+            if (isTransitioning) {
+                return;
+            }
+
+            // בודק האם השאלה נענתה.
+            if (
+                !Number.isInteger(
+                    userAnswers[currentQuestion]
+                )
+            ) {
 
                 // מציג הודעה.
                 document.getElementById(
@@ -920,113 +1096,153 @@
                 ).textContent =
                     "יש לבחור תשובה לפני שממשיכים.";
 
-                // מפסיק את הפעולה.
+                // מסיים.
                 return;
             }
 
-            // בודק האם קיימת שאלה נוספת.
+            // בודק האם זו השאלה האחרונה.
             if (
-                currentQuestion <
+                currentQuestion ===
                 questions.length - 1
             ) {
 
-                // עובר לשאלה הבאה.
-                currentQuestion++;
-
-                // מציג אותה.
-                renderQuestion();
-
-                // חוזר לראש הדף.
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
-
-            } else {
-
-                // מציג את מסך הסיום.
+                // מציג את הסיום.
                 showResult();
-            }
-        }
 
-
-        /*
-         * מעבר ידני לשאלה הקודמת.
-         */
-        function previousQuestion() {
-
-            // בודק שלא נמצאים בשאלה הראשונה.
-            if (currentQuestion > 0) {
-
-                // חוזר שאלה אחת.
-                currentQuestion--;
-
-                // מציג את השאלה.
-                renderQuestion();
-
-                // חוזר לראש הדף.
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
-            }
-        }
-
-
-        /*
-         * מציג את מסך הסיום.
-         */
-        function showResult() {
-
-            // סופר כמה שאלות נענו.
-            const answeredCount =
-                userAnswers.filter(
-                    value => value
-                ).length;
-
-            // אם לא כל השאלות נענו.
-            if (
-                answeredCount !==
-                questions.length
-            ) {
-
-                // מוצא את השאלה הראשונה שלא נענתה.
-                const firstUnanswered =
-                    userAnswers.findIndex(
-                        value => !value
-                    );
-
-                // עובר לשאלה החסרה.
-                currentQuestion =
-                    firstUnanswered;
-
-                // מציג אותה.
-                renderQuestion();
-
-                // מציג הודעה.
-                document.getElementById(
-                    "status"
-                ).textContent =
-                    "יש עדיין שאלות שלא נענו.";
-
-                // מפסיק.
+                // מסיים.
                 return;
             }
 
-            // מסתיר את השאלון.
+            // עובר לשאלה הבאה.
+            currentQuestion++;
+
+            // שומר את המיקום.
+            savePosition();
+
+            // מציג את השאלה.
+            renderQuestion();
+
+            // מנקה את הסטטוס.
+            document.getElementById(
+                "status"
+            ).textContent =
+                "";
+
+            // חוזר לראש הדף.
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        /*
+         * מעבר לשאלה הקודמת.
+         */
+        function previousQuestion() {
+
+            // לא מאפשר מעבר בזמן מעבר אוטומטי.
+            if (isTransitioning) {
+                return;
+            }
+
+            // בודק שלא נמצאים בשאלה הראשונה.
+            if (currentQuestion <= 0) {
+                return;
+            }
+
+            // עובר שאלה אחת אחורה.
+            currentQuestion--;
+
+            // שומר את המיקום.
+            savePosition();
+
+            // מציג את השאלה.
+            renderQuestion();
+
+            // מנקה את הסטטוס.
+            document.getElementById(
+                "status"
+            ).textContent =
+                "";
+
+            // חוזר לראש הדף.
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        /*
+         * מציג את מסך הסיום רק כאשר כל השאלות נענו.
+         */
+        function showResult() {
+
+            // מבטל טיימר קיים.
+            if (autoNextTimer !== null) {
+
+                // עוצר את הטיימר.
+                clearTimeout(autoNextTimer);
+
+                // מאפס את המשתנה.
+                autoNextTimer = null;
+            }
+
+            // משחרר את נעילת המעבר.
+            isTransitioning = false;
+
+            // בודק האם כל השאלות נענו.
+            if (!isQuizComplete()) {
+
+                // מוצא את השאלה הראשונה ללא תשובה.
+                const firstUnanswered =
+                    findFirstUnanswered();
+
+                // אם נמצאה שאלה ללא תשובה.
+                if (firstUnanswered >= 0) {
+
+                    // עובר אליה.
+                    currentQuestion =
+                        firstUnanswered;
+
+                    // שומר את המיקום.
+                    savePosition();
+
+                    // מציג אותה.
+                    renderQuestion();
+
+                    // מציג הודעה.
+                    document.getElementById(
+                        "status"
+                    ).textContent =
+                        "יש עדיין שאלות שלא נענו.";
+
+                    // מסיים.
+                    return;
+                }
+            }
+
+            // מסתיר את אזור השאלון.
             document.getElementById(
                 "quiz"
             ).style.display =
                 "none";
 
-            // מציג את מסך התוצאה.
+            // מציג את אזור הסיום.
             document.getElementById(
                 "result"
             ).style.display =
                 "block";
 
-            // בונה את הסיכום.
+            // יוצר את הסיכום.
             renderSummary();
+
+            // מסמן שהשאלון הושלם.
+            localStorage.setItem(
+                POSITION_KEY,
+                String(questions.length - 1)
+            );
 
             // חוזר לראש הדף.
             window.scrollTo({
@@ -1043,22 +1259,20 @@
 
             // מקבל את אזור הסיכום.
             const summary =
-                document.getElementById(
-                    "summary"
-                );
+                document.getElementById("summary");
 
-            // מנקה מידע קודם.
+            // מנקה סיכום קודם.
             summary.innerHTML = "";
 
-            // עובר על כל 50 השאלות.
+            // עובר על כל השאלות.
             questions.forEach(
                 (question, index) => {
 
-                    // יוצר שורה חדשה.
+                    // יוצר שורת סיכום.
                     const item =
                         document.createElement("div");
 
-                    // מוסיף את עיצוב השורה.
+                    // מוסיף את העיצוב.
                     item.className =
                         "summary-item";
 
@@ -1070,14 +1284,35 @@
                     const answerText =
                         answers[answerNumber - 1];
 
-                    // יוצר את תוכן השורה.
-                    item.innerHTML =
-                        `<div class="summary-number">
-                            ${index + 1}. ${question}
-                        </div>
-                        <div class="summary-answer">
-                            תשובה: ${answerNumber}. ${answerText}
-                        </div>`;
+                    // יוצר את תוכן השורה בצורה בטוחה.
+                    const numberElement =
+                        document.createElement("div");
+
+                    // מגדיר עיצוב.
+                    numberElement.className =
+                        "summary-number";
+
+                    // מכניס את מספר השאלה.
+                    numberElement.textContent =
+                        `${index + 1}. ${question}`;
+
+                    // יוצר אלמנט לתשובה.
+                    const answerElement =
+                        document.createElement("div");
+
+                    // מגדיר עיצוב.
+                    answerElement.className =
+                        "summary-answer";
+
+                    // מכניס את התשובה.
+                    answerElement.textContent =
+                        `תשובה: ${answerNumber}. ${answerText}`;
+
+                    // מוסיף את השאלה.
+                    item.appendChild(numberElement);
+
+                    // מוסיף את התשובה.
+                    item.appendChild(answerElement);
 
                     // מוסיף את השורה לסיכום.
                     summary.appendChild(item);
@@ -1104,7 +1339,7 @@
                     const answerNumber =
                         userAnswers[index];
 
-                    // מקבל את טקסט התשובה.
+                    // מקבל את הטקסט.
                     const answerText =
                         answers[answerNumber - 1];
 
@@ -1115,7 +1350,7 @@
                 }
             );
 
-            // מחזיר את הטקסט המוכן.
+            // מחזיר את הטקסט.
             return text;
         }
 
@@ -1126,24 +1361,21 @@
         async function shareAnswers() {
 
             // יוצר את הטקסט.
-            const text =
-                createShareText();
+            const text = createShareText();
 
-            // בודק אם מערכת השיתוף זמינה.
+            // בודק האם Web Share API זמין.
             if (navigator.share) {
 
                 // מנסה לפתוח את חלון השיתוף.
                 try {
 
-                    // מפעיל את השיתוף.
+                    // מפעיל שיתוף.
                     await navigator.share({
-                        title:
-                            "שאלון AQ – התשובות שלי",
-                        text:
-                            text
+                        title: "שאלון AQ – התשובות שלי",
+                        text: text
                     });
 
-                    // מציג הודעת הצלחה.
+                    // מציג הודעה.
                     showResultStatus(
                         "✓ חלון השיתוף נפתח."
                     );
@@ -1153,19 +1385,17 @@
 
                 } catch (error) {
 
-                    // אם המשתמש ביטל את השיתוף,
-                    // לא מציג הודעת שגיאה.
+                    // אם המשתמש ביטל, לא מציג שגיאה.
                     if (
-                        error.name ===
-                        "AbortError"
+                        error &&
+                        error.name === "AbortError"
                     ) {
                         return;
                     }
                 }
             }
 
-            // אם אין שיתוף מערכת,
-            // משתמש בשיתוף WhatsApp.
+            // אם אין שיתוף מערכת, עובר ל-WhatsApp.
             shareToWhatsApp();
         }
 
@@ -1176,10 +1406,9 @@
         function shareToWhatsApp() {
 
             // יוצר את טקסט השיתוף.
-            const text =
-                createShareText();
+            const text = createShareText();
 
-            // מקודד את הטקסט לכתובת URL.
+            // מקודד את הטקסט.
             const encodedText =
                 encodeURIComponent(text);
 
@@ -1197,15 +1426,14 @@
 
 
         /*
-         * העתקת כל התשובות ללוח.
+         * מעתיק את כל התשובות ללוח.
          */
         async function copyAnswers() {
 
             // יוצר את הטקסט.
-            const text =
-                createShareText();
+            const text = createShareText();
 
-            // מנסה להשתמש במנגנון ההעתקה החדש.
+            // מנסה את Clipboard API.
             try {
 
                 // בודק האם Clipboard API זמין.
@@ -1218,11 +1446,9 @@
                 ) {
 
                     // מעתיק את הטקסט.
-                    await navigator.clipboard.writeText(
-                        text
-                    );
+                    await navigator.clipboard.writeText(text);
 
-                    // מודיע למשתמש.
+                    // מציג הודעה.
                     showResultStatus(
                         "✓ כל התשובות הועתקו ללוח."
                     );
@@ -1233,17 +1459,17 @@
 
             } catch (error) {
 
-                // אם נכשל, ממשיך לשיטה חלופית.
+                // ממשיך למנגנון הישן במקרה של כישלון.
                 console.log(
                     "Clipboard API failed."
                 );
             }
 
-            // מנסה את מנגנון ההעתקה הישן.
+            // מנסה מנגנון העתקה ישן.
             const success =
                 legacyCopy(text);
 
-            // אם הצליח.
+            // בודק האם הצליח.
             if (success) {
 
                 // מציג הודעה.
@@ -1255,8 +1481,7 @@
                 return;
             }
 
-            // אם גם זה נכשל,
-            // פותח חלון להעתקה ידנית.
+            // אם נכשל, מציג חלון העתקה ידני.
             showManualCopy(text);
         }
 
@@ -1268,61 +1493,51 @@
 
             // יוצר תיבת טקסט זמנית.
             const textarea =
-                document.createElement(
-                    "textarea"
-                );
+                document.createElement("textarea");
 
-            // מכניס לתיבה את הטקסט.
+            // מכניס את הטקסט.
             textarea.value = text;
 
-            // מגדיר אותה כקריאה בלבד.
+            // מונע עריכה.
             textarea.setAttribute(
                 "readonly",
                 ""
             );
 
-            // ממקם אותה מחוץ למסך.
-            textarea.style.position =
-                "fixed";
+            // ממקם מחוץ למסך.
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+            textarea.style.top = "0";
 
-            textarea.style.left =
-                "-9999px";
+            // מוסיף לדף.
+            document.body.appendChild(textarea);
 
-            textarea.style.top =
-                "0";
-
-            // מוסיף אותה לדף.
-            document.body.appendChild(
-                textarea
-            );
-
-            // מסמן את כל הטקסט.
+            // ממקד את התיבה.
             textarea.focus();
+
+            // מסמן את הטקסט.
             textarea.select();
 
-            // מנסה להעתיק.
+            // מגדיר הצלחה כברירת מחדל כ-false.
             let success = false;
 
+            // מנסה לבצע העתקה.
             try {
 
-                // משתמש במנגנון ההעתקה הישן.
+                // מפעיל את מנגנון ההעתקה הישן.
                 success =
-                    document.execCommand(
-                        "copy"
-                    );
+                    document.execCommand("copy");
 
             } catch (error) {
 
-                // במקרה של שגיאה מסמן כישלון.
+                // מסמן כישלון במקרה של שגיאה.
                 success = false;
             }
 
-            // מסיר את התיבה הזמנית.
-            document.body.removeChild(
-                textarea
-            );
+            // מסיר את התיבה.
+            document.body.removeChild(textarea);
 
-            // מחזיר את תוצאת ההעתקה.
+            // מחזיר את התוצאה.
             return success;
         }
 
@@ -1334,39 +1549,31 @@
 
             // יוצר שכבת רקע.
             const overlay =
-                document.createElement(
-                    "div"
-                );
+                document.createElement("div");
 
-            // נותן לה את עיצוב השכבה.
+            // מוסיף את העיצוב.
             overlay.className =
                 "manual-copy-overlay";
 
-            // יוצר את התיבה המרכזית.
+            // יוצר את התיבה.
             const box =
-                document.createElement(
-                    "div"
-                );
+                document.createElement("div");
 
-            // נותן לה את עיצוב התיבה.
+            // מוסיף את העיצוב.
             box.className =
                 "manual-copy-box";
 
             // יוצר כותרת.
             const title =
-                document.createElement(
-                    "h3"
-                );
+                document.createElement("h3");
 
-            // מגדיר את הטקסט.
+            // מגדיר את הכותרת.
             title.textContent =
                 "העתקת התשובות";
 
             // יוצר הסבר.
             const description =
-                document.createElement(
-                    "p"
-                );
+                document.createElement("p");
 
             // מגדיר את ההסבר.
             description.textContent =
@@ -1374,27 +1581,21 @@
 
             // יוצר תיבת טקסט.
             const textarea =
-                document.createElement(
-                    "textarea"
-                );
+                document.createElement("textarea");
 
             // מוסיף את העיצוב.
             textarea.className =
                 "manual-copy-text";
 
-            // מכניס את התשובות.
-            textarea.value =
-                text;
+            // מכניס את הטקסט.
+            textarea.value = text;
 
-            // מגדיר כיוון RTL.
-            textarea.dir =
-                "rtl";
+            // מגדיר RTL.
+            textarea.dir = "rtl";
 
             // יוצר אזור כפתורים.
             const buttons =
-                document.createElement(
-                    "div"
-                );
+                document.createElement("div");
 
             // מוסיף עיצוב.
             buttons.className =
@@ -1402,27 +1603,26 @@
 
             // יוצר כפתור העתקה.
             const copyButton =
-                document.createElement(
-                    "button"
-                );
+                document.createElement("button");
 
-            // נותן לו עיצוב.
+            // מוסיף עיצוב.
             copyButton.className =
                 "action-button";
 
             // מגדיר סוג.
-            copyButton.type =
-                "button";
+            copyButton.type = "button";
 
             // מגדיר טקסט.
             copyButton.textContent =
                 "📋 העתק";
 
-            // בעת לחיצה מנסה להעתיק.
+            // מגדיר את פעולת ההעתקה.
             copyButton.onclick = () => {
 
-                // מסמן את הטקסט.
+                // ממקד את הטקסט.
                 textarea.focus();
+
+                // מסמן את הטקסט.
                 textarea.select();
 
                 // מנסה להעתיק.
@@ -1438,29 +1638,28 @@
 
             // יוצר כפתור סגירה.
             const closeButton =
-                document.createElement(
-                    "button"
-                );
+                document.createElement("button");
 
-            // נותן לו עיצוב.
+            // מוסיף עיצוב.
             closeButton.className =
                 "action-button secondary";
 
             // מגדיר סוג.
-            closeButton.type =
-                "button";
+            closeButton.type = "button";
 
             // מגדיר טקסט.
             closeButton.textContent =
                 "סגור";
 
-            // סוגר את החלון.
+            // מגדיר פעולת סגירה.
             closeButton.onclick = () => {
 
-                // מסיר את שכבת החלון.
-                document.body.removeChild(
-                    overlay
-                );
+                // מסיר את החלון.
+                if (overlay.parentNode) {
+                    overlay.parentNode.removeChild(
+                        overlay
+                    );
+                }
             };
 
             // מוסיף את הכותרת.
@@ -1473,14 +1672,10 @@
             box.appendChild(textarea);
 
             // מוסיף את כפתור ההעתקה.
-            buttons.appendChild(
-                copyButton
-            );
+            buttons.appendChild(copyButton);
 
             // מוסיף את כפתור הסגירה.
-            buttons.appendChild(
-                closeButton
-            );
+            buttons.appendChild(closeButton);
 
             // מוסיף את הכפתורים.
             box.appendChild(buttons);
@@ -1489,11 +1684,9 @@
             overlay.appendChild(box);
 
             // מוסיף את השכבה לדף.
-            document.body.appendChild(
-                overlay
-            );
+            document.body.appendChild(overlay);
 
-            // מסמן אוטומטית את הטקסט.
+            // ממקד ומסמן את הטקסט.
             textarea.focus();
             textarea.select();
         }
@@ -1506,22 +1699,18 @@
 
             // מקבל את אזור ההודעות.
             const element =
-                document.getElementById(
-                    "resultStatus"
-                );
+                document.getElementById("resultStatus");
 
             // מציג את ההודעה.
-            element.textContent =
-                message;
+            element.textContent = message;
 
             // מוחק את ההודעה לאחר 3 שניות.
-            setTimeout(() => {
-
-                // מנקה את ההודעה.
-                element.textContent =
-                    "";
-
-            }, 3000);
+            setTimeout(
+                () => {
+                    element.textContent = "";
+                },
+                3000
+            );
         }
 
 
@@ -1530,39 +1719,59 @@
          */
         function restartQuiz() {
 
-            // מבקש אישור מהמשתמש.
+            // מבקש אישור.
             const confirmed =
                 confirm(
                     "האם אתה בטוח שברצונך למחוק את כל התשובות ולהתחיל מחדש?"
                 );
 
-            // אם המשתמש ביטל, לא עושה דבר.
+            // אם המשתמש ביטל, מסיים.
             if (!confirmed) {
                 return;
             }
 
-            // מוחק את התשובות מהזיכרון.
+            // מבטל טיימר קיים.
+            if (autoNextTimer !== null) {
+
+                // עוצר את הטיימר.
+                clearTimeout(autoNextTimer);
+
+                // מאפס את המשתנה.
+                autoNextTimer = null;
+            }
+
+            // משחרר את נעילת המעבר.
+            isTransitioning = false;
+
+            // מוחק את התשובות.
             userAnswers = [];
 
             // מוחק את התשובות מה-localStorage.
-            localStorage.removeItem(
-                STORAGE_KEY
-            );
+            localStorage.removeItem(STORAGE_KEY);
+
+            // מוחק את מיקום השאלה.
+            localStorage.removeItem(POSITION_KEY);
 
             // חוזר לשאלה הראשונה.
             currentQuestion = 0;
 
-            // מציג את השאלון.
+            // מציג את אזור השאלון.
             document.getElementById(
                 "quiz"
             ).style.display =
                 "block";
 
-            // מסתיר את מסך התוצאה.
+            // מסתיר את מסך הסיום.
             document.getElementById(
                 "result"
             ).style.display =
                 "none";
+
+            // מנקה את הסטטוס.
+            document.getElementById(
+                "status"
+            ).textContent =
+                "";
 
             // מציג את השאלה הראשונה.
             renderQuestion();
@@ -1577,55 +1786,44 @@
 
         /*
          * מאתחל את השאלון.
-         *
-         * אם קיימות תשובות שנשמרו:
-         * - חוזר לשאלה הראשונה שלא נענתה.
-         *
-         * אם כל השאלות נענו:
-         * - מציג את מסך הסיום.
          */
         function initialize() {
 
-            // מוצא את השאלה הראשונה ללא תשובה.
-            const firstUnanswered =
-                userAnswers.findIndex(
-                    value => !value
-                );
+            // בודק האם השאלון כבר הושלם.
+            if (isQuizComplete()) {
 
-            // אם נמצאה שאלה ללא תשובה.
-            if (firstUnanswered >= 0) {
-
-                // ממשיך מאותה שאלה.
-                currentQuestion =
-                    firstUnanswered;
-
-                // מציג אותה.
-                renderQuestion();
-
-                // מסיים.
-                return;
-            }
-
-            // בודק האם כל 50 השאלות נענו.
-            if (
-                userAnswers.length ===
-                questions.length
-            ) {
-
-                // מציג את מסך הסיום.
+                // מציג מיד את מסך הסיום.
                 showResult();
 
                 // מסיים.
                 return;
             }
 
-            // מציג את השאלה הראשונה.
+            // מוצא את השאלה הראשונה ללא תשובה.
+            const firstUnanswered =
+                findFirstUnanswered();
+
+            // אם נמצאה שאלה ללא תשובה.
+            if (firstUnanswered >= 0) {
+
+                // ברירת המחדל היא השאלה הראשונה ללא תשובה.
+                currentQuestion =
+                    firstUnanswered;
+
+            } else {
+
+                // אם אין חור, טוען את המיקום האחרון.
+                currentQuestion =
+                    loadPosition();
+            }
+
+            // מציג את השאלה.
             renderQuestion();
         }
 
 
         /*
-         * מפעיל את השאלון.
+         * מפעיל את השאלון לאחר טעינת הדף.
          */
         initialize();
 
